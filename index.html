@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ရတနာသုံးပါး ဂုဏ်တော်များ | ဗုဒ္ဓ၊ ဓမ္မ၊ သံဃာ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --saffron: #E6A017;
+            --deep-saffron: #C47E00;
+            --royal-purple: #6240A3;
+            --soft-purple: #8B6BC1;
+            --lotus-pink: #D97A8C;
+            --warm-bg: #FFF9F2;
+            --card-white: #FFFFFF;
+            --shadow-sm: 0 12px 28px -8px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 32px -12px rgba(0, 0, 0, 0.12);
+            --text-dark: #2E2C2A;
+            --text-soft: #5A4D44;
+            --pali-indigo: #2C5282;
+            --border-glow: rgba(230, 160, 23, 0.25);
+            --gold-gradient: linear-gradient(135deg, #F7E6C4 0%, #FDEED9 100%);
+        }
+
+        body {
+            font-family: 'Pyidaungsu', 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--warm-bg);
+            color: var(--text-dark);
+            line-height: 1.75;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2E5D5;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--saffron);
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 1.5rem 1.2rem 3rem;
+        }
+
+        /* Header with delicate pattern */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 2rem;
+            background: var(--card-white);
+            border-radius: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(230, 160, 23, 0.2);
+            backdrop-filter: blur(2px);
+        }
+        header::before {
+            content: "☸";
+            font-size: 120px;
+            opacity: 0.03;
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-family: monospace;
+            pointer-events: none;
+        }
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--royal-purple) 0%, var(--soft-purple) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+        header p {
+            color: var(--text-soft);
+            font-size: 1.05rem;
+            border-top: 1px solid #FFE6C7;
+            display: inline-block;
+            padding-top: 0.5rem;
+        }
+
+        /* search bar – elegant */
+        .search-wrapper {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            margin-bottom: 2rem;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            font-size: 1rem;
+            font-family: 'Pyidaungsu', 'Inter', sans-serif;
+            background: var(--card-white);
+            border: 1.5px solid #F0E2D0;
+            border-radius: 64px;
+            outline: none;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+            color: var(--text-dark);
+        }
+        #searchInput:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 6px 18px rgba(230, 160, 23, 0.2);
+            transform: scale(1.01);
+        }
+        .search-wrapper::before {
+            content: "🔍";
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--saffron);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Section headings */
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1.2rem 0;
+            padding-left: 0.75rem;
+            border-left: 6px solid var(--saffron);
+            color: var(--royal-purple);
+            letter-spacing: -0.2px;
+        }
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #B45F2B;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            border-bottom: 2px dotted #F5D7B3;
+            padding-bottom: 4px;
+        }
+
+        /* Cards – modern relaxation */
+        .section-card {
+            background: var(--card-white);
+            padding: 1.5rem 1.8rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+            border: 1px solid rgba(230, 160, 23, 0.15);
+            backdrop-filter: blur(2px);
+        }
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--saffron);
+        }
+        .highlight-box {
+            background: var(--gold-gradient);
+            padding: 1.4rem 1.8rem;
+            border-radius: 32px;
+            margin: 1.2rem 0;
+            text-align: center;
+            border: 1px solid #FFE1A0;
+        }
+        .pali {
+            font-weight: 700;
+            color: var(--pali-indigo);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            display: block;
+            margin-bottom: 12px;
+            font-family: 'Pyidaungsu', monospace;
+        }
+
+        /* individual guna items – clean layout */
+        .guna-entry {
+            margin-bottom: 0.75rem;
+        }
+        strong, .badge {
+            color: #B85C1A;
+        }
+        p, li {
+            color: var(--text-soft);
+        }
+        ul {
+            padding-left: 1.6rem;
+            margin: 1rem 0;
+        }
+        li {
+            margin: 0.5rem 0;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 3.5rem;
+            font-size: 0.85rem;
+            color: #b29b80;
+            border-top: 1px solid #EFE2D2;
+            padding-top: 2rem;
+        }
+
+        /* worship gatha style */
+        .worship {
+            background: linear-gradient(115deg, #FBF5EA, #FFF8F0);
+            text-align: center;
+        }
+
+        /* no results */
+        #noResults {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: var(--card-white);
+            border-radius: 2rem;
+            display: none;
+            font-size: 1.1rem;
+            color: var(--deep-saffron);
+            box-shadow: var(--shadow-sm);
+            margin-top: 1rem;
+        }
+
+        /* group styling adjustments */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .section-card {
+                padding: 1.2rem 1.2rem;
+            }
+            .pali {
+                font-size: 0.95rem;
+            }
+            .search-wrapper::before {
+                font-size: 1rem;
+            }
+        }
+
+        /* guna hover micro-interaction */
+        .section-card h3 {
+            transition: color 0.2s;
+        }
+        .section-card:hover h3 {
+            color: var(--royal-purple);
+        }
+
+        /* button/focus ring */
+        button, input, .section-card {
+            outline: none;
+        }
+
+        /* elegant list decoration */
+        .summary-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .summary-list li {
+            position: relative;
+            padding-left: 1.8rem;
+            margin-bottom: 0.7rem;
+        }
+        .summary-list li::before {
+            content: "✧";
+            color: var(--saffron);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .insight-quote {
+            background: #FDF4E3;
+            border-radius: 24px;
+            padding: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ရတနာသုံးပါး ဂုဏ်တော်များ</h1>
+        <p>ဗုဒ္ဓ၊ ဓမ္မ၊ သံဃာ မြတ်စွာရတနာ — ဂုဏ်ကျေးဇူးအဆုံးမရှိ</p>
+    </header>
+
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="ဂုဏ်တော် သို့မဟုတ် အဓိပ္ပာယ်ဖွင့်ဆိုချက် ရှာဖွေရန်... (ဥပမာ — အရဟံ, သွာက္ခာတော, သံဃာ)" onkeyup="searchContent()">
+    </div>
+
+    <div id="contentArea">
+        <!-- intro benefits -->
+        <div class="section-card searchable">
+            <h2>🌼 အကျိုးကျေးဇူးများ</h2>
+            <p>ဗုဒ္ဓဘာသာဝင်တိုင်း ဘုရား၊ တရား၊ သံဃာ ရတနာသုံးပါးဂုဏ်တော်ကို ပွားများအောက်မေ့ခြင်းဖြင့် လောကီရော လောကုတ္တရာ အကျိုးစီးပွားတို့ ဖြစ်ထွန်းစေပါသည်။</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+                <div style="flex:1; min-width: 140px; background:#FCF6ED; border-radius: 20px; padding: 12px;"><strong>🕊️ ဘုရားဂုဏ်</strong><br>ဘေးကင်း၊ ဉာဏ်ပွင့်၊ စိတ်ချမ်းသာ</div>
+                <div style="flex:1; min-width: 140px; background:#FCF6ED; border-radius: 20px; padding: 12px;"><strong>📜 တရားဂုဏ်</strong><br>မျက်မှောက်ကျိုး၊ နိဗ္ဗာန်ညွှန်</div>
+                <div style="flex:1; min-width: 140px; background:#FCF6ED; border-radius: 20px; padding: 12px;"><strong>🧘 သံဃာ့ဂုဏ်</strong><br>ကုသိုလ်မြေ၊ ပူဇော်ထိုက်မြတ်</div>
+            </div>
+        </div>
+
+        <!-- Pali Summary with elegance -->
+        <div class="section-card searchable">
+            <h2>ပါဠိတော် ဂုဏ်တော်အကျဉ်း</h2>
+            <div class="highlight-box">
+                <span class="pali">✨ ဣတိပိ သောဘဂဝါ အရဟံ၊ သမ္မာသမ္ဗုဒ္ဓေါ၊ ဝိဇ္ဇာစရဏသမ္ပန္နော၊ သုဂတော၊ လောကဝိဒူ၊ အနုတ္တရောပုရိသဒမ္မသာရထိ၊ သတ္ထာဒေဝမနုဿာနံ၊ ဗုဒ္ဓေါ၊ ဘဂဝါ။</span>
+                <span class="pali">🌿 သွာက္ခာတော ဘဂဝတာဓမ္မော၊ သန္ဒိဋ္ဌိကော၊ အကာလိကော၊ ဧဟိပဿိကော၊ သြပနေယျိကော၊ ပစ္စတ္တံဝေဒိတဗ္ဗော ဝိညူဟိ။</span>
+                <span class="pali">🌸 သုပ္ပဋိပန္နော ဘဂဝတော သာဝကသံဃော၊ ဥဇုပ္ပဋိပန္နော၊ ဉာယပ္ပဋိပန္နော၊ သာမိစိပ္ပဋိပန္နော၊ ယဒိဒံ စတ္တာရိ ပုရိသယုဂါနိ အဋ္ဌပုရိသ ပုဂ္ဂလာ... အနုတ္တရံ ပုညက္ခေတ္တံ လောကဿ။</span>
+            </div>
+            <p style="text-align:center; margin-top:8px;">ဤဂုဏ်တော်များသည် သဒ္ဓါတရား ဖြစ်ပွားရန် မဏ္ဍိုင်တည်ဖြစ်သည်။</p>
+        </div>
+
+        <!-- Buddha Guna section (9 cards) -->
+        <h2>📿 ဘုရားဂုဏ်တော် (၉) ပါး အနက်ဖွင့်</h2>
+        <div class="section-card searchable"><h3>၁။ အရဟံ</h3><p>လူ၊ နတ်၊ ဗြဟ္မာအပေါင်း၏ ပူဇော်ခံထိုက်တော်မူသော ဂုဏ်။ အလုံးစုံသော ကိလေသာရန်သူတို့ကို ပယ်သတ်ပြီးဖြစ်သည်။</p></div>
+        <div class="section-card searchable"><h3>၂။ သမ္မာသမ္ဗုဒ္ဓေါ</h3><p>ဉေယျဓမ္မ အားလုံးကို ကိုယ်တော်တိုင် မှန်စွာ သိမြင်တော်မူသော အရှင်။</p></div>
+        <div class="section-card searchable"><h3>၃။ ဝိဇ္ဇာစရဏသမ္ပန္နော</h3><p>အသိဉာဏ်တော် (ဝိဇ္ဇာ) နှင့် အကျင့်တရား (စရဏ) ပြည့်စုံတော်မူခြင်း။</p></div>
+        <div class="section-card searchable"><h3>၄။ သုဂတော</h3><p>ကောင်းသောစကားကို မိန့်ကြားတော်မူတတ်သော၊ နိဗ္ဗာန်သို့ စင်စစ် ကြွသွားတော်မူသော ဂုဏ်။</p></div>
+        <div class="section-card searchable"><h3>၅။ လောကဝိဒူ</h3><p>သတ္တလောက၊ သြကာသလောက၊ သင်္ခါရလောကတို့ကို အကြွင်းမဲ့ သိမြင်တော်မူခြင်း။</p></div>
+        <div class="section-card searchable"><h3>၆။ အနုတ္တရောပုရိသဒမ္မသာရထိ</h3><p>ဆုံးမထိုက်သော ပုဂ္ဂိုလ်တို့အား အတုမရှိ ဆုံးမတတ်သော မြတ်စွာဘုရား။</p></div>
+        <div class="section-card searchable"><h3>၇။ သတ္ထာဒေဝမနုဿာနံ</h3><p>နတ်လူတို့၏ ဆရာသခင် ဖြစ်တော်မူသော ဂုဏ်။</p></div>
+        <div class="section-card searchable"><h3>၈။ ဗုဒ္ဓေါ</h3><p>သစ္စာလေးပါးတရားကို သိမြင်တော်မူသော အရှင်။</p></div>
+        <div class="section-card searchable"><h3>၉။ ဘဂဝါ</h3><p>ဘုန်းတော်ကြီး (၆)ပါး၊ လက်တော်ရှစ်ပါးအစရှိသော ဘုန်းဂုဏ်နှင့် ပြည့်စုံတော်မူခြင်း။</p></div>
+
+        <!-- Dhamma Guna -->
+        <h2>📖 တရားဂုဏ်တော် (၆) ပါး အနက်ဖွင့်</h2>
+        <div class="section-card searchable"><h3>၁။ သွာက္ခာတော</h3><p>အစ၊ အလယ်၊ အဆုံး ကောင်းမြတ်သော တရားတော်။</p></div>
+        <div class="section-card searchable"><h3>၂။ သန္ဒိဋ္ဌိကော</h3><p>ကိုယ်တိုင်ကျင့်က ကိုယ်တိုင် မျက်မှောက်တွေ့မြင်နိုင်သော တရား။</p></div>
+        <div class="section-card searchable"><h3>၃။ အကာလိကော</h3><p>အခါမလင့် ချက်ချင်းအကျိုးပေးသော တရားတော်။</p></div>
+        <div class="section-card searchable"><h3>၄။ ဧဟိပဿိကော</h3><p>လာလှည့် ရှုလှည့်ဟု ဖိတ်ခေါ်ပြသထိုက်သော တရား။</p></div>
+        <div class="section-card searchable"><h3>၅။ သြပနေယျိကော</h3><p>စိတ်နှလုံးတွင် အမြဲဆောင်ထားထိုက်သော သဘော။</p></div>
+        <div class="section-card searchable"><h3>၆။ ပစ္စတ္တံ ဝေဒိတဗ္ဗော ဝိညူဟိ</h3><p>ပညာရှိတစ်ဦးစီ တစ်ဦးချင်း သိခံစားနိုင်သော တရား။</p></div>
+
+        <!-- Sangha Guna -->
+        <h2>🧘 သံဃာ့ဂုဏ်တော် (၉) ပါး အနက်ဖွင့်</h2>
+        <div class="section-card searchable"><h3>၁-၄။ ကျင့်ကြံမှုဂုဏ်တော်</h3><p>သုပ္ပဋိပန္နော (ကောင်းစွာကျင့်)၊ ဥဇုပ္ပဋိပန္နော (ဖြောင့်မတ်စွာကျင့်)၊ ဉာယပ္ပဋိပန္နော (နိဗ္ဗာန်သို့ကျင့်)၊ သာမိစိပ္ပဋိပန္နော (လျောက်ပတ်စွာကျင့်)။</p></div>
+        <div class="section-card searchable"><h3>၅။ အာဟုနေယျော</h3><p>အဝေးမှ ယူခဲ့သော ပစ္စည်းကိုပင် ခံယူတော်မူထိုက်သော သံဃာ။</p></div>
+        <div class="section-card searchable"><h3>၆။ ပါဟုနေယျော</h3><p>ဧည့်သည်အတွက် ပြင်ဆင်ထားသောပစ္စည်းကို ခံထိုက်သော ရတနာ။</p></div>
+        <div class="section-card searchable"><h3>၇။ ဒက္ခိဏေယျော</h3><p>တမလွန်ရည်စူး ပေးလှူသော အလှူကို ခံယူထိုက်သော အရှင်သူမြတ်။</p></div>
+        <div class="section-card searchable"><h3>၈။ အဉ္ဇလီကရဏီယျော</h3><p>လက်အုပ်မိုးရှိခိုးခြင်းကို ခံယူထိုက်သော မြတ်စွာသံဃာ။</p></div>
+        <div class="section-card searchable"><h3>၉။ အနုတ္တရံ ပုညက္ခေတ္တံ လောကဿ</h3><p>ဤလောက၏ အတုမရှိသော ကုသိုလ်မျိုးစေ့ စိုက်ပျိုးရာ လယ်ယာမြေ ဖြစ်တော်မူခြင်း။</p></div>
+
+        <!-- Worship Gatha refined -->
+        <div class="section-card searchable worship">
+            <h2>🙏 ရှိခိုးဂါထာ (သံဃာဂုဏ်တော်)</h2>
+            <p class="pali" style="font-size:1.2rem;">ဧဝံ နဝဟိ ဂုဏေဟိ၊ လောကမှိ ဝိသုတံ ဂဏံ၊ သာသနံ စိရဓာတာရံ၊ ဝန္ဒာမိ တီဟိ သာဒရံ။</p>
+            <p>ဤ (၉)ပါးသော ဂုဏ်တော်တို့နှင့် ပြည့်စုံသော သံဃာတော်အပေါင်းကို ကိုယ်၊ နှုတ်၊ စိတ် သုံးပါးဖြင့် ရိုသေစွာ ရှိခိုးကန်တော့ပါ၏။</p>
+        </div>
+
+        <!-- Daily insight with design -->
+        <div class="section-card searchable" style="border-left: 8px solid var(--saffron);">
+            <h2>⭐ နေ့စဉ် နှလုံးသွင်းရန် အဖိုးတန်စကား</h2>
+            <ul class="summary-list">
+                <li>အားကိုးရာ — ဗုဒ္ဓ၊ ဓမ္မ၊ သံဃ</li>
+                <li>မိတ်ဆွေ — ကံ၊ ဉာဏ်၊ ဝီရိယ</li>
+                <li>ရန်သူ — လောဘ၊ ဒေါသ၊ မောဟ</li>
+                <li>အလုပ် — ဒါန၊ သီလ၊ ဘာဝနာ</li>
+                <li>အောင်မြင်ရေး — သဒ္ဓါ၊ သီလ၊ သုတ၊ စာဂ၊ ပညာ</li>
+            </ul>
+            <div class="insight-quote" style="margin-top:1rem;">
+                <p style="font-style:italic; margin:0;">“ဘုရားဂုဏ် မေတ္တာစိတ်၊ တရားဂုဏ် ဝိပဿနာ၊ သံဃာဂုဏ် သမာဓိ — ဤသုံးဖြာ သမ္မာဒိဋ္ဌိကြောင့် နိဗ္ဗာန်နီးစေသတည်း။”</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="noResults">🌸 တောင်းပန်ပါသည် — သင်ရှာဖွေသော စကားလုံးနှင့် ကိုက်ညီသည့် ဂုဏ်တော် မတွေ့ရသေးပါ။ အခြားဂုဏ်တော် အမည် သို့မဟုတ် အဖွင့်စကားလုံး ထည့်၍ ရှာဖွေနိုင်ပါသည်။</div>
+
+    <div class="footer-note">
+        🙏 ရတနာသုံးပါးဂုဏ်တော်များကို နေ့စဉ် ဘာဝနာပြုခြင်းဖြင့် စိတ်၏ငြိမ်းအေးခြင်း၊ ပညာ၏ထွန်းလင်းခြင်းကို ရရှိပါစေ။ <br>© 2026 Zaw Aung Htut — ဓမ္မဒါန
+    </div>
+</div>
+
+<script>
+    function searchContent() {
+        let input = document.getElementById('searchInput').value.toLowerCase().trim();
+        let cards = document.getElementsByClassName('searchable');
+        let noResultsDiv = document.getElementById('noResults');
+        let anyVisible = false;
+
+        for (let i = 0; i < cards.length; i++) {
+            let card = cards[i];
+            let textContent = card.innerText.toLowerCase();
+            if (input === "" || textContent.includes(input)) {
+                card.style.display = "block";
+                anyVisible = true;
+            } else {
+                card.style.display = "none";
+            }
+        }
+        noResultsDiv.style.display = (anyVisible === false && input !== "") ? "block" : "none";
+        if (input === "") {
+            noResultsDiv.style.display = "none";
+        }
+    }
+
+    // optional: trigger on load to show all cards
+    document.addEventListener('DOMContentLoaded', () => {
+        let cards = document.getElementsByClassName('searchable');
+        for (let card of cards) card.style.display = "block";
+    });
+</script>
+</body>
+</html>
